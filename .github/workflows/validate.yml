@@ -1,0 +1,19 @@
+name: Validate scene
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/refresh_scene.py
+      - run: python scripts/refresh_scene.py
+      - run: python -c "import xml.etree.ElementTree as E; E.parse('assets/mumbai-scene.svg')"
+      - run: python -c "from pathlib import Path; s=Path('index.html').read_text(); Path('/tmp/scene.js').write_text(s.split('<script>')[1].split('</script>')[0])"
+      - run: node --check /tmp/scene.js
