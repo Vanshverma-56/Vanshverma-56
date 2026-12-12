@@ -23,11 +23,11 @@ projects = ["BareMetalOs · ARM64 systems", "container-engine · Linux container
 project = html.escape(projects[slot % len(projects)])
 stamp = now.strftime("%H:%M IST")
 weather = html.escape(f'{condition} · {round(current["temperature_2m"])}°C · {current["cloud_cover"]}% cloud cover')
-svg = f\'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 400" role="img" aria-label="Mumbai weather and scenery">
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 400" role="img" aria-label="Mumbai weather and scenery">
 <image width="1000" height="400" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/jpeg;base64,{encoded}"/>
 <rect width="1000" height="400" fill="#071630" opacity="{.65 if night else 0}"/>
 <rect width="1000" height="400" fill="#b8c9d3" opacity="{cloud:.2f}"/>
 <rect x="22" y="22" width="405" height="150" rx="12" fill="#071320" opacity=".78"/>
 <g font-family="Verdana,sans-serif" fill="#ffffff"><text x="42" y="65" font-size="30" font-weight="bold">VANSH VERMA</text><text x="42" y="91" font-size="14">SYSTEMS · AI · DATA</text><text x="42" y="122" font-size="20">Mumbai · {stamp}</text><text x="42" y="150" font-size="14">{weather}</text></g>
-<g transform="translate(610 310)"><rect width="360" height="60" rx="4" fill="#182c2c" stroke="#bb9c70" stroke-width="4"/><text x="18" y="36" fill="#e9e6c9" font-family="monospace" font-size="14">{project}</text></g></svg>\'''
+<g transform="translate(610 310)"><rect width="360" height="60" rx="4" fill="#182c2c" stroke="#bb9c70" stroke-width="4"/><text x="18" y="36" fill="#e9e6c9" font-family="monospace" font-size="14">{project}</text></g></svg>'''
 (ROOT / "assets" / "mumbai-scene.svg").write_text(svg, encoding="utf-8")
